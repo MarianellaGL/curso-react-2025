@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { Button, Typography } from "@mui/material";
 import "./Counter.css";
 
-const Counter = ({ title }) => {
-  const [count, setCount] = useState(10);
+const Counter = ({ title, isVisible, setIsVisible }) => {
+  const [count, setCount] = useState(0);
 
   const [isTrue, setIsTrue] = useState(false);
 
@@ -22,6 +22,13 @@ const Counter = ({ title }) => {
   console.log(isTrue);
 
   useEffect(() => {
+    console.count();
+    if (count === 10) {
+      setIsVisible(true);
+    }
+  }, [count]);
+
+  useEffect(() => {
     if (!isTrue) return;
 
     alert("HOLAAAAAAAAAAAAAAAAAAA");
@@ -29,9 +36,12 @@ const Counter = ({ title }) => {
 
   return (
     <div className="container">
-      <Typography variant="h6" sx={{ color: "violet" }}>
-        {title.toUpperCase()}
-      </Typography>
+      {isVisible && (
+        <Typography variant="h6" sx={{ color: "violet" }}>
+          {title.toUpperCase()}
+        </Typography>
+      )}
+
       <div className="counter-buttons" style={{ backgroundColor: "white" }}>
         <Button variant="outlined" onClick={() => handleCount("+")}>
           +
